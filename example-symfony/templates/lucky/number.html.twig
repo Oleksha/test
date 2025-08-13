@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <p>
+        Hello world! Number - "{{ number }}"
+    </p>
+
+    <p>Round number: {{ round(12.5) }}</p>
+    <p>Alex function: {{ alex() }}</p>
+    <p>Alex filter: {{ 12.5|alex }}</p>
+
+    <p>
+        {% if number > 50 %}
+            Number more than 50
+        {% else %}
+            Number less than 50
+        {% endif %}
+    </p>
+
+    <ul>
+        {% for item in list %}
+            <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+
+    Render controller:
+    <div style="background: #cccccc">
+        {{ render(controller('App\\Controller\\LuckyController::test1')) }}
+    </div>
+{% endblock %}
